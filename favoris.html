@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cinetech - Mes Favoris</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="Assets/Images/Pomme.svg.png">
+    <link rel="stylesheet" href="Assets/CSS/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Cinetech</h1>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="films.html">Films</a>
+            <a href="series.html">Séries</a>
+            <a href="favoris.html">Favoris</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Rechercher un film ou une série...">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Mes Favoris</h2>
+            <div id="favorites-container" class="cards-grid"></div>
+            <p id="empty-message" style="display: none; text-align: center; color: #888; padding: 3rem;">
+                Vous n'avez pas encore de favoris.
+            </p>
+        </section>
+    </main>
+
+    <script src="Assets/JS/api.js"></script>
+    <script src="Assets/JS/favorites.js"></script>
+    <script src="Assets/JS/search.js"></script>
+    <script src="Assets/JS/favoris-page.js"></script>
+</body>
+
+</html>

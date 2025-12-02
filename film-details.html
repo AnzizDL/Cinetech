@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cinetech - Détails du Film</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="Assets/Images/Pomme.svg.png">
+    <link rel="stylesheet" href="Assets/CSS/style.css">
+    <link rel="stylesheet" href="Assets/CSS/details.css">
+</head>
+
+<body>
+    <header>
+        <h1>Cinetech</h1>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="films.html">Films</a>
+            <a href="series.html">Séries</a>
+            <a href="favoris.html">Favoris</a>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Rechercher un film ou une série...">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Héro avec image de fond -->
+        <section class="hero-section" id="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 id="movie-title" class="hero-title">Chargement...</h1>
+                <div class="hero-meta">
+                    <span id="movie-year" class="meta-item"></span>
+                    <span id="movie-duration" class="meta-item"></span>
+                    <span id="movie-rating" class="meta-item">
+                        <span class="star">★</span>
+                        <span id="rating-value"></span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Détails Principaux -->
+        <section class="details-section">
+            <div class="details-container">
+                <!-- Colonne Poster -->
+                <div class="poster-column">
+                    <img id="movie-poster" src="" alt="Poster du film" class="detail-poster">
+                    <button id="favorite-btn" class="favorite-btn">
+                        <span class="heart-icon">♥</span>
+                        <span class="btn-text">Ajouter aux favoris</span>
+                    </button>
+                </div>
+
+                <!-- Colonne Informations -->
+                <div class="info-column">
+                    <h2>Synopsis</h2>
+                    <p id="movie-overview" class="overview-text">Chargement du synopsis...</p>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <h3>Genres</h3>
+                            <p id="movie-genres">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h3>Pays d'origine</h3>
+                            <p id="movie-country">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h3>Date de sortie</h3>
+                            <p id="movie-release">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h3>Budget</h3>
+                            <p id="movie-budget">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h3>Recettes</h3>
+                            <p id="movie-revenue">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <h3>Réalisateur</h3>
+                            <p id="movie-director">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Acteurs -->
+        <section class="cast-section">
+            <h2>Distribution</h2>
+            <div id="cast-container" class="cast-grid"></div>
+        </section>
+
+        <!-- Section Commentaires -->
+        <section class="comments-section">
+            <h2>Commentaires</h2>
+
+            <!-- Formulaire d'ajout de commentaire -->
+            <div class="comment-form">
+                <input type="text" id="user-name" placeholder="Votre nom (facultatif)" class="comment-input">
+                <textarea id="comment-text" placeholder="Votre commentaire..." class="comment-textarea"></textarea>
+                <button id="add-comment-btn" class="comment-btn">Publier</button>
+            </div>
+
+            <!-- Liste des commentaires -->
+            <div id="comments-container" class="comments-list"></div>
+        </section>
+
+        <!-- Section Films Similaires -->
+        <section class="similar-section">
+            <h2>Films similaires</h2>
+            <div id="similar-container" class="cards-grid"></div>
+        </section>
+    </main>
+
+    <script src="Assets/JS/api.js"></script>
+    <script src="Assets/JS/favorites.js"></script>
+    <script src="Assets/JS/comments.js"></script>
+    <script src="Assets/JS/search.js"></script>
+    <script src="Assets/JS/film-details.js"></script>
+</body>
+
+</html>

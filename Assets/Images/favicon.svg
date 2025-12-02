@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="appleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#dc143c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b0000;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Pomme (symbole Death Note) -->
+  <ellipse cx="50" cy="55" rx="28" ry="32" fill="url(#appleGrad)" stroke="#000" stroke-width="2"/>
+  <ellipse cx="45" cy="50" rx="8" ry="10" fill="#000" opacity="0.3"/>
+  <!-- Tige -->
+  <path d="M 50 25 Q 48 20, 52 15" stroke="#4a2511" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Feuille -->
+  <ellipse cx="54" cy="18" rx="6" ry="4" fill="#2d5016" stroke="#1a3010" stroke-width="1" transform="rotate(-20 54 18)"/>
+</svg>
