@@ -115,6 +115,8 @@ async function loadSerieDetails() {
 
     // Configure le bouton favoris
     setupFavoriteButton(serie);
+    // Charge les bandes annonces
+    loadTrailers(serie);
     // Initialise le formulaire de commentaires
     setupCommentsForm(serieId);
     // Charge les commentaires et avis
@@ -310,7 +312,142 @@ function createCommentCard(comment, itemId, itemType) {
 
   return card;
 }
+// Charge et affiche les bandes annonces
+async function loadTrailers(serie) {
+  const trailersContainer = document.getElementById("trailers-container");
+  trailersContainer.innerHTML = "";
 
+  if (!serie.videos || !serie.videos.results) {
+    trailersContainer.innerHTML = "<p>Aucune bande annonce disponible.</p>";
+    return;
+  }
+
+  // Filtre les vidéos de type "Trailer" ou "Teaser"
+  const trailers = serie.videos.results.filter(
+    (video) =>
+      video.site === "YouTube" &&
+      (video.type === "Trailer" || video.type === "Teaser")
+  );
+
+  if (trailers.length === 0) {
+    trailersContainer.innerHTML = "<p>Aucune bande annonce disponible.</p>";
+    return;
+  }
+
+  trailers.forEach((trailer) => {
+    trailersContainer.appendChild(createTrailerCard(trailer));
+  });
+}
+
+// Crée une carte pour une bande annonce
+function createTrailerCard(trailer) {
+  const card = document.createElement("article");
+  card.classList.add("trailer-card");
+
+  const thumbnailDiv = document.createElement("div");
+  thumbnailDiv.classList.add("trailer-thumbnail");
+
+  const img = document.createElement("img");
+  img.src = `https://img.youtube.com/vi/${trailer.key}/maxresdefault.jpg`;
+  img.alt = trailer.name;
+  img.onerror = function () {
+    this.src = `https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg`;
+  };
+
+  const playBtn = document.createElement("div");
+  playBtn.classList.add("trailer-play-btn");
+  playBtn.textContent = "▶";
+
+  thumbnailDiv.appendChild(img);
+  thumbnailDiv.appendChild(playBtn);
+
+  const infoDiv = document.createElement("div");
+  infoDiv.classList.add("trailer-info");
+
+  const titleDiv = document.createElement("div");
+  titleDiv.classList.add("trailer-name");
+  titleDiv.textContent = trailer.name;
+
+  const typeDiv = document.createElement("div");
+  typeDiv.classList.add("trailer-type");
+  typeDiv.textContent = trailer.type;
+
+  const langDiv = document.createElement("div");
+  langDiv.classList.add("trailer-lang");
+  langDiv.textContent = `${trailer.iso_639_1.toUpperCase()} • YouTube`;
+
+  infoDiv.appendChild(titleDiv);
+  infoDiv.appendChild(typeDiv);
+  infoDiv.appendChild(langDiv);
+
+  card.appendChild(thumbnailDiv);
+  card.appendChild(infoDiv);
+
+  // Ouvre la vidéo dans une modal au clic
+  card.addEventListener("click", () => {
+    openVideoModal(trailer.key, trailer.name);
+  });
+
+  return card;
+}
+
+// Ouvre une modal avec la vidéo YouTube
+function openVideoModal(videoKey, videoName) {
+  // Crée la modal si elle n'existe pas
+  let modal = document.getElementById("video-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "video-modal";
+    modal.classList.add("video-modal");
+
+    const content = document.createElement("div");
+    content.classList.add("video-modal-content");
+
+    const closeBtn = document.createElement("button");
+    closeBtn.classList.add("close-modal");
+    closeBtn.textContent = "✕";
+    closeBtn.addEventListener("click", closeVideoModal);
+
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube.com/embed/${videoKey}?autoplay=1`;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+
+    content.appendChild(closeBtn);
+    content.appendChild(iframe);
+    modal.appendChild(content);
+    document.body.appendChild(modal);
+
+    // Ferme la modal au clic en dehors de la vidéo
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeVideoModal();
+      }
+    });
+  } else {
+    // Met à jour la vidéo si la modal existe déjà
+    const iframe = modal.querySelector("iframe");
+    iframe.src = `https://www.youtube.com/embed/${videoKey}?autoplay=1`;
+  }
+
+  modal.classList.add("active");
+}
+
+// Ferme la modal vidéo
+function closeVideoModal() {
+  const modal = document.getElementById("video-modal");
+  if (modal) {
+    modal.classList.remove("active");
+    modal.querySelector("iframe").src = ""; // Arrête la vidéo
+  }
+}
+
+// Ferme la modal avec la touche Escape
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeVideoModal();
+  }
+});
 // Configure le formulaire d'ajout de commentaire principal
 function setupCommentsForm(serieId) {
   const addBtn = document.getElementById("add-comment-btn");
